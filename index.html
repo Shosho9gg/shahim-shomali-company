@@ -50,6 +50,86 @@
     .skip-link:focus { transform: translateY(0); }
     .wrap { width: min(var(--content), calc(100% - 48px)); margin-inline: auto; }
 
+    .welcome-modal {
+      position: fixed;
+      z-index: 50;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 22px;
+      background: rgb(10 24 18 / 82%);
+      backdrop-filter: blur(10px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .25s ease, visibility .25s ease;
+    }
+    .welcome-modal.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+    .welcome-dialog {
+      width: min(900px, 100%);
+      overflow: hidden;
+      border: 1px solid rgb(255 255 255 / 15%);
+      border-radius: 10px;
+      background: var(--green-dark);
+      color: var(--white);
+      box-shadow: 0 24px 70px rgb(0 0 0 / 38%);
+    }
+    .welcome-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 16px 20px;
+      border-bottom: 1px solid rgb(255 255 255 / 12%);
+    }
+    .welcome-header p {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 20px;
+    }
+    .close-tour {
+      width: 38px;
+      height: 38px;
+      margin: 0;
+      padding: 0;
+      border: 1px solid rgb(255 255 255 / 24%);
+      border-radius: 50%;
+      background: transparent;
+      color: var(--white);
+      line-height: 1;
+    }
+    .close-tour:hover { background: rgb(255 255 255 / 10%); }
+    .welcome-video {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: calc(100vh - 210px);
+      background: #080d0a;
+      object-fit: contain;
+    }
+    .welcome-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 20px;
+    }
+    .welcome-footer p {
+      margin: 0;
+      color: rgb(255 255 255 / 68%);
+      font-size: 12px;
+    }
+    .start-tour {
+      width: auto;
+      min-height: 40px;
+      margin: 0;
+      padding: 0 16px;
+      font-size: 12px;
+    }
+    body.modal-open { overflow: hidden; }
+
     .site-header {
       position: absolute;
       z-index: 5;
@@ -408,6 +488,23 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
+  <div class="welcome-modal" id="welcome-modal" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+    <div class="welcome-dialog">
+      <div class="welcome-header">
+        <p id="welcome-title">Welcome to Shahim Shomali Company</p>
+        <button class="close-tour" id="close-tour" type="button" aria-label="Close welcome tutorial">×</button>
+      </div>
+      <video class="welcome-video" id="welcome-video" controls preload="metadata" playsinline>
+        <source src="assets/shahim-welcome-tour.webm" type="video/webm">
+        Your browser does not support embedded video.
+      </video>
+      <div class="welcome-footer">
+        <p>A quick tour of our services and project process.</p>
+        <button class="button start-tour" id="start-tour" type="button">Skip tutorial</button>
+      </div>
+    </div>
+  </div>
+
   <header class="site-header">
     <div class="wrap nav-wrap">
       <a class="brand" href="#home" aria-label="Shahim Shomali Company home">
@@ -577,6 +674,35 @@
   </footer>
 
   <script>
+    const welcomeModal = document.querySelector("#welcome-modal");
+    const welcomeVideo = document.querySelector("#welcome-video");
+    const closeTour = document.querySelector("#close-tour");
+    const startTour = document.querySelector("#start-tour");
+
+    function closeWelcomeTour() {
+      welcomeVideo.pause();
+      welcomeModal.classList.remove("is-open");
+      document.body.classList.remove("modal-open");
+      localStorage.setItem("shahimWelcomeTourSeen", "true");
+    }
+
+    if (!localStorage.getItem("shahimWelcomeTourSeen")) {
+      welcomeModal.classList.add("is-open");
+      document.body.classList.add("modal-open");
+      setTimeout(() => closeTour.focus(), 100);
+    }
+
+    closeTour.addEventListener("click", closeWelcomeTour);
+    startTour.addEventListener("click", closeWelcomeTour);
+    welcomeModal.addEventListener("click", (event) => {
+      if (event.target === welcomeModal) closeWelcomeTour();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && welcomeModal.classList.contains("is-open")) {
+        closeWelcomeTour();
+      }
+    });
+
     const menuToggle = document.querySelector(".menu-toggle");
     const navigation = document.querySelector("#primary-navigation");
 
