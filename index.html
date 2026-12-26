@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10251e">
+  <meta name="description" content="Shahim Shomali Company creates thoughtful websites, mobile apps, and software to help businesses grow.">
+  <title>Shahim Shomali Company — Technology, thoughtfully built</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #14231d;
+      --muted: #68766e;
+      --green: #176b48;
+      --green-dark: #10251e;
+      --lime: #d8fa8c;
+      --paper: #f6f7f1;
+      --white: #fff;
+      --line: #e4e9df;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: Arial, Helvetica, sans-serif;
+      --content: 1160px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    button, input, select, textarea { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    :focus-visible { outline: 3px solid #a4d45d; outline-offset: 4px; }
+    .skip-link {
+      position: fixed;
+      z-index: 20;
+      top: 12px;
+      left: 12px;
+      padding: 10px 16px;
+      transform: translateY(-160%);
+      background: var(--white);
+      color: var(--ink);
+      border-radius: 6px;
+    }
+    .skip-link:focus { transform: translateY(0); }
+    .wrap { width: min(var(--content), calc(100% - 48px)); margin-inline: auto; }
+
+    .site-header {
+      position: absolute;
+      z-index: 5;
+      inset: 0 0 auto;
+      color: var(--white);
+    }
+    .nav-wrap {
+      min-height: 84px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgb(255 255 255 / 15%);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: .01em;
+    }
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      color: var(--green-dark);
+      background: var(--lime);
+      border-radius: 50%;
+      font-family: var(--serif);
+      font-size: 21px;
+      font-weight: 400;
+    }
+    .nav-links { display: flex; align-items: center; gap: 34px; }
+    .nav-links a {
+      color: rgb(255 255 255 / 82%);
+      font-size: 13px;
+      text-decoration: none;
+      transition: color .2s ease;
+    }
+    .nav-links a:hover { color: var(--lime); }
+    .nav-links .nav-cta {
+      padding: 10px 16px;
+      border: 1px solid rgb(255 255 255 / 42%);
+      border-radius: 3px;
+      color: var(--white);
+    }
+    .nav-links .nav-cta:hover { border-color: var(--lime); color: var(--lime); }
+    .menu-toggle {
+      display: none;
+      border: 1px solid rgb(255 255 255 / 38%);
+      border-radius: 3px;
+      padding: 8px 12px;
+      background: transparent;
+      color: var(--white);
+      cursor: pointer;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      min-height: 680px;
+      display: flex;
+      align-items: center;
+      color: var(--white);
+      background:
+        radial-gradient(ellipse at 80% 54%, rgb(48 107 70 / 38%), transparent 42%),
+        linear-gradient(118deg, #10251e 0%, #15392b 62%, #204a34 100%);
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 490px;
+      height: 490px;
+      right: max(-145px, calc((100vw - 1380px) / 2));
+      top: 155px;
+      border: 1px solid rgb(216 250 140 / 15%);
+      border-radius: 50%;
+      box-shadow: 0 0 0 58px rgb(216 250 140 / 3%), 0 0 0 116px rgb(216 250 140 / 3%);
+      pointer-events: none;
+    }
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      align-items: center;
+      gap: 55px;
+      padding-top: 90px;
+      padding-bottom: 76px;
+    }
+    .eyebrow {
+      margin: 0 0 20px;
+      color: var(--lime);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+    .hero h1 {
+      max-width: 690px;
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(48px, 6vw, 76px);
+      font-weight: 400;
+      letter-spacing: -.045em;
+      line-height: 1.04;
+    }
+    .hero h1 em { color: var(--lime); font-weight: 400; }
+    .hero-copy {
+      max-width: 500px;
+      margin: 24px 0 30px;
+      color: rgb(255 255 255 / 72%);
+      font-size: 16px;
+    }
+    .button-row { display: flex; align-items: center; gap: 23px; flex-wrap: wrap; }
+    .button {
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 0 19px;
+      border: 1px solid transparent;
+      border-radius: 3px;
+      background: var(--lime);
+      color: var(--green-dark);
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform .2s ease, background .2s ease;
+    }
+    .button:hover { transform: translateY(-2px); background: #e4ffab; }
+    .text-link {
+      color: var(--white);
+      font-size: 13px;
+      text-decoration: none;
+    }
+    .text-link span { margin-left: 6px; color: var(--lime); }
+    .hero-note {
+      justify-self: end;
+      width: min(100%, 330px);
+      margin-top: 115px;
+      padding: 25px 27px;
+      border: 1px solid rgb(255 255 255 / 17%);
+      background: rgb(255 255 255 / 5%);
+      backdrop-filter: blur(8px);
+    }
+    .note-label {
+      margin: 0 0 12px;
+      color: var(--lime);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+    }
+    .hero-note p:last-child {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 24px;
+      line-height: 1.25;
+    }
+    .hero-bottom {
+      position: absolute;
+      inset: auto 0 0;
+      border-top: 1px solid rgb(255 255 255 / 14%);
+    }
+    .hero-bottom-inner {
+      min-height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      color: rgb(255 255 255 / 64%);
+      font-size: 11px;
+      letter-spacing: .04em;
+    }
+    .hero-bottom strong { color: var(--white); font-weight: 400; }
+
+    section { scroll-margin-top: 88px; }
+    .section { padding: 105px 0; }
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 35px;
+      margin-bottom: 42px;
+    }
+    .section-heading .eyebrow { color: var(--green); margin-bottom: 12px; }
+    h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(35px, 4vw, 48px);
+      font-weight: 400;
+      letter-spacing: -.035em;
+      line-height: 1.12;
+    }
+    .section-intro { max-width: 410px; margin: 0 0 4px; color: var(--muted); font-size: 14px; }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .service-card { min-height: 278px; padding: 28px 30px 30px 0; }
+    .service-card + .service-card { padding-left: 30px; border-left: 1px solid var(--line); }
+    .service-number { color: #96a69a; font-size: 11px; letter-spacing: .08em; }
+    .service-icon {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      margin: 24px 0 16px;
+      border-radius: 50%;
+      background: #e7efdf;
+      color: var(--green);
+    }
+    .service-icon svg { width: 20px; height: 20px; }
+    .service-card h3 { margin: 0 0 9px; font-family: var(--serif); font-size: 23px; font-weight: 400; }
+    .service-card p { max-width: 290px; margin: 0; color: var(--muted); font-size: 13px; }
+
+    .approach { background: #eaf0e6; }
+    .approach-grid {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      align-items: start;
+      gap: 100px;
+    }
+    .approach-copy .eyebrow { color: var(--green); }
+    .approach-copy p:not(.eyebrow) { max-width: 380px; margin: 19px 0 0; color: var(--muted); font-size: 14px; }
+    .steps { border-top: 1px solid #cdd8c9; }
+    .step {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 17px;
+      padding: 20px 0;
+      border-bottom: 1px solid #cdd8c9;
+    }
+    .step-num { color: var(--green); font-size: 11px; font-weight: 700; }
+    .step h3 { margin: 0 0 4px; font-family: var(--serif); font-size: 19px; font-weight: 400; }
+    .step p { margin: 0; color: var(--muted); font-size: 13px; }
+
+    .request-section { background: var(--green-dark); color: var(--white); }
+    .request-grid {
+      display: grid;
+      grid-template-columns: .78fr 1.22fr;
+      gap: 80px;
+      align-items: start;
+    }
+    .request-copy .eyebrow { color: var(--lime); }
+    .request-copy h2 { max-width: 410px; }
+    .request-copy > p:not(.eyebrow) { max-width: 360px; margin: 19px 0 28px; color: rgb(255 255 255 / 68%); font-size: 14px; }
+    .contact-direct { display: grid; gap: 8px; }
+    .contact-direct a { width: fit-content; color: var(--lime); font-size: 13px; text-decoration: none; }
+    .contact-direct a:hover { text-decoration: underline; }
+    .request-form {
+      padding: 31px;
+      background: #fff;
+      color: var(--ink);
+      border-radius: 4px;
+    }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .field { display: grid; gap: 6px; }
+    .field-wide { grid-column: 1 / -1; }
+    .field label { color: #33443a; font-size: 12px; font-weight: 700; }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      min-height: 45px;
+      padding: 10px 12px;
+      border: 1px solid #dbe2d9;
+      border-radius: 3px;
+      background: #fbfcf9;
+      color: var(--ink);
+      font-size: 13px;
+    }
+    .field textarea { min-height: 106px; resize: vertical; }
+    .field input::placeholder, .field textarea::placeholder { color: #89958c; }
+    .form-submit { width: 100%; margin-top: 19px; border: 0; cursor: pointer; }
+    .form-submit svg { width: 16px; height: 16px; }
+    .form-help { margin: 12px 0 0; color: var(--muted); font-size: 11px; }
+    .form-status { min-height: 20px; margin: 9px 0 0; color: #9b382d; font-size: 12px; }
+
+    .contact-strip { padding: 35px 0; background: #e3ecdF; }
+    .contact-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .contact-inner p { margin: 0; color: var(--muted); font-size: 13px; }
+    .contact-inner a { color: var(--green); font-weight: 700; text-decoration: none; }
+
+    footer { background: var(--green-dark); color: var(--white); }
+    .footer-inner {
+      min-height: 86px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      color: rgb(255 255 255 / 61%);
+      font-size: 11px;
+    }
+    .footer-brand { color: var(--white); font-weight: 700; }
+    .back-top { color: var(--lime); text-decoration: none; }
+
+    @media (max-width: 760px) {
+      .wrap { width: min(var(--content), calc(100% - 36px)); }
+      .nav-wrap { min-height: 72px; }
+      .menu-toggle { display: inline-flex; align-items: center; gap: 8px; }
+      .nav-links {
+        position: absolute;
+        inset: 72px 0 auto;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 8px 18px 17px;
+        background: var(--green-dark);
+      }
+      .nav-links.is-open { display: flex; }
+      .nav-links a { padding: 11px 0; }
+      .nav-links .nav-cta { margin-top: 7px; text-align: center; }
+      .hero { min-height: 710px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 25px; padding-top: 120px; padding-bottom: 104px; }
+      .hero h1 { max-width: 580px; font-size: clamp(48px, 11vw, 67px); }
+      .hero-note { justify-self: start; width: min(100%, 360px); margin-top: 8px; padding: 18px 20px; }
+      .hero-note p:last-child { font-size: 20px; }
+      .hero::after { width: 360px; height: 360px; top: 255px; right: -200px; }
+      .hero-bottom-inner { min-height: 56px; font-size: 10px; }
+      .section { padding: 76px 0; }
+      .section-heading { display: block; margin-bottom: 30px; }
+      .section-intro { margin-top: 14px; }
+      .services-grid { grid-template-columns: 1fr; }
+      .service-card { min-height: unset; padding: 24px 0 !important; }
+      .service-card + .service-card { border-left: 0; border-top: 1px solid var(--line); }
+      .service-icon { margin-top: 16px; }
+      .approach-grid, .request-grid { grid-template-columns: 1fr; gap: 38px; }
+      .request-grid { gap: 30px; }
+      .request-form { padding: 22px; }
+      .contact-inner { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 440px) {
+      .wrap { width: calc(100% - 32px); }
+      .brand { font-size: 12px; }
+      .hero { min-height: 730px; }
+      .hero-grid { padding-top: 112px; }
+      .hero h1 { font-size: 47px; }
+      .hero-copy { font-size: 14px; }
+      .hero-bottom-inner { align-items: flex-start; flex-direction: column; justify-content: center; gap: 0; padding: 8px 0; }
+      .form-grid { grid-template-columns: 1fr; }
+      .field-wide { grid-column: auto; }
+      .footer-inner { min-height: 100px; align-items: flex-start; flex-direction: column; justify-content: center; gap: 5px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap nav-wrap">
+      <a class="brand" href="#home" aria-label="Shahim Shomali Company home">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span>SHAHIM SHOMALI COMPANY</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
+        <span class="menu-label">Menu</span>
+        <span aria-hidden="true">☰</span>
+      </button>
+      <nav class="nav-links" id="primary-navigation" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#approach">Our approach</a>
+        <a class="nav-cta" href="#request">Start a project <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">Technology, thoughtfully built</p>
+          <h1 id="hero-title">Good ideas deserve <em>great technology.</em></h1>
+          <p class="hero-copy">We design and develop websites, mobile apps, and software that help businesses move forward—with care, clarity, and a focus on what matters.</p>
+          <div class="button-row">
+            <a class="button" href="#request">Tell us about your project <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="#services">Explore our services <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+        <aside class="hero-note" aria-label="Our promise">
+          <p class="note-label">A better way to build</p>
+          <p>Practical digital solutions, made around your goals.</p>
+        </aside>
+      </div>
+      <div class="hero-bottom">
+        <div class="wrap hero-bottom-inner">
+          <span>Websites <strong>·</strong> Apps <strong>·</strong> Software</span>
+          <span>Based in Jordan <strong>·</strong> Here to help you grow</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services" aria-labelledby="services-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">What we do</p>
+            <h2 id="services-title">Technology that works<br>for your business.</h2>
+          </div>
+          <p class="section-intro">From the first idea to the finished product, we create useful digital experiences tailored to your needs and the people you serve.</p>
+        </div>
+        <div class="services-grid">
+          <article class="service-card">
+            <span class="service-number">01 / WEB</span>
+            <span class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg>
+            </span>
+            <h3>Website design</h3>
+            <p>Modern, responsive websites that bring your brand to life and make it easy for customers to connect with you.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-number">02 / MOBILE</span>
+            <span class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M10 5h4M11 18.5h2"/></svg>
+            </span>
+            <h3>App development</h3>
+            <p>Thoughtful mobile app solutions that turn your ideas into clear, convenient experiences for your users.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-number">03 / SOFTWARE</span>
+            <span class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></svg>
+            </span>
+            <h3>Software development</h3>
+            <p>Reliable software designed around your workflow, helping your team solve problems and do its best work.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section approach" id="approach" aria-labelledby="approach-title">
+      <div class="wrap approach-grid">
+        <div class="approach-copy">
+          <p class="eyebrow">Simple, collaborative, focused</p>
+          <h2 id="approach-title">From first conversation to launch.</h2>
+          <p>Great work starts with listening. We take time to understand your goals, then work with you to shape a solution that feels right and gets the job done.</p>
+        </div>
+        <div class="steps">
+          <article class="step">
+            <span class="step-num">01</span>
+            <div><h3>Tell us what you have in mind</h3><p>Share your idea, challenge, or business goal. No technical brief needed.</p></div>
+          </article>
+          <article class="step">
+            <span class="step-num">02</span>
+            <div><h3>We shape the right solution</h3><p>We’ll talk through your needs and agree on a practical way forward.</p></div>
+          </article>
+          <article class="step">
+            <span class="step-num">03</span>
+            <div><h3>Build, refine, and launch</h3><p>We keep you involved as we turn the plan into a finished product.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section request-section" id="request" aria-labelledby="request-title">
+      <div class="wrap request-grid">
+        <div class="request-copy">
+          <p class="eyebrow">Let’s make it happen</p>
+          <h2 id="request-title">Have a project in mind?</h2>
+          <p>Tell us a little about what you need. Your message will open in your phone’s SMS app, ready for you to send.</p>
+          <div class="contact-direct">
+            <a href="tel:+962796084043">+962 7 9608 4043</a>
+            <a href="mailto:Shahimalshomali@gmail.com">Shahimalshomali@gmail.com</a>
+          </div>
+        </div>
+        <form class="request-form" id="request-form">
+          <div class="form-grid">
+            <div class="field">
+              <label for="name">Your name</label>
+              <input id="name" name="name" type="text" autocomplete="name" placeholder="e.g. Alex Morgan" required>
+            </div>
+            <div class="field">
+              <label for="phone">Phone number</label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+962 ..." required>
+            </div>
+            <div class="field field-wide">
+              <label for="service">What do you need?</label>
+              <select id="service" name="service" required>
+                <option value="" selected disabled>Select a service</option>
+                <option>Website design</option>
+                <option>App development</option>
+                <option>Software development</option>
+                <option>Something else</option>
+              </select>
+            </div>
+            <div class="field field-wide">
+              <label for="message">Tell us about your project</label>
+              <textarea id="message" name="message" placeholder="A few details about what you're looking for..." required></textarea>
+            </div>
+          </div>
+          <button class="button form-submit" type="submit">
+            Send request by SMS
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.6L3 21l1.9-5.6A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.5 11.5h7"/></svg>
+          </button>
+          <p class="form-help">Your messaging app will open with your request filled in. You can review it before sending.</p>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="contact-strip" id="contact" aria-label="Contact details">
+      <div class="wrap contact-inner">
+        <p>Have a quick question? We’d be happy to hear from you.</p>
+        <a href="mailto:Shahimalshomali@gmail.com">Get in touch <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span class="footer-brand">SHAHIM SHOMALI COMPANY</span>
+      <span>© <span id="year">2026</span> Shahim Shomali Company. All rights reserved.</span>
+      <a class="back-top" href="#home">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navigation = document.querySelector("#primary-navigation");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+      menuToggle.setAttribute("aria-expanded", String(!isOpen));
+      navigation.classList.toggle("is-open", !isOpen);
+    });
+
+    navigation.addEventListener("click", (event) => {
+      if (event.target.closest("a")) {
+        menuToggle.setAttribute("aria-expanded", "false");
+        navigation.classList.remove("is-open");
+      }
+    });
+
+    document.querySelector("#year").textContent = new Date().getFullYear();
+
+    document.querySelector("#request-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const status = document.querySelector("#form-status");
+      if (!form.reportValidity()) return;
+
+      const data = new FormData(form);
+      const text = [
+        "New Service Request",
+        `Name: ${data.get("name").trim()}`,
+        `Customer Phone: ${data.get("phone").trim()}`,
+        `Service: ${data.get("service")}`,
+        `Message: ${data.get("message").trim()}`
+      ].join("\n");
+
+      status.textContent = "Opening your messaging app. Review your request there and tap Send.";
+      window.location.href = `sms:+962796084043?body=${encodeURIComponent(text)}`;
+    });
+  </script>
+</body>
+</html>
