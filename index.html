@@ -632,8 +632,8 @@
               <input id="name" name="name" type="text" autocomplete="name" placeholder="e.g. Alex Morgan" required>
             </div>
             <div class="field">
-              <label for="phone">Phone number</label>
-              <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+962 ..." required>
+              <label for="phone">Phone number <span>(optional)</span></label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+962 ...">
             </div>
             <div class="field field-wide">
               <label for="service">What do you need?</label>
@@ -734,7 +734,7 @@
       const text = [
         "New Service Request",
         `Name: ${data.get("name").trim()}`,
-        `Customer Phone: ${data.get("phone").trim()}`,
+        ...(data.get("phone").trim() ? [`Customer Phone: ${data.get("phone").trim()}`] : []),
         `Service: ${data.get("service")}`,
         `Message: ${data.get("message").trim()}`
       ].join("\n");
